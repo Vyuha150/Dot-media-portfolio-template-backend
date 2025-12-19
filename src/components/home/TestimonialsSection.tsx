@@ -1,27 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
-import { Quote } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { Quote } from "lucide-react";
 
 const testimonials = [
   {
     id: 1,
-    name: 'Sarah Johnson',
-    role: 'CEO, Fashion Brand',
-    content: 'DotMedia transformed our brand vision into stunning reality. Their creative team understood our needs perfectly and delivered beyond expectations.',
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80',
+    name: "Sarah Johnson",
+    role: "CEO, Fashion Brand",
+    content:
+      "DotMedia transformed our brand vision into stunning reality. Their creative team understood our needs perfectly and delivered beyond expectations.",
+    image: "/PHOTOSHOOTS/0I5A5423 copy.jpg",
   },
   {
     id: 2,
-    name: 'Michael Chen',
-    role: 'Marketing Director, Tech Corp',
-    content: 'The ad film they created for our product launch was phenomenal. Professional, creative, and incredibly impactful. Highly recommend!',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80',
+    name: "Michael Chen",
+    role: "Marketing Director, Tech Corp",
+    content:
+      "The ad film they created for our product launch was phenomenal. Professional, creative, and incredibly impactful. Highly recommend!",
+    image: "/PHOTOSHOOTS/0I5A5436 copy.jpg",
   },
   {
     id: 3,
-    name: 'Emily Rodriguez',
-    role: 'Founder, Lifestyle Brand',
-    content: 'Working with DotMedia was a game-changer for our digital presence. Their photography and branding work helped us stand out in a crowded market.',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80',
+    name: "Emily Rodriguez",
+    role: "Founder, Lifestyle Brand",
+    content:
+      "Working with DotMedia was a game-changer for our digital presence. Their photography and branding work helped us stand out in a crowded market.",
+    image: "/PHOTOSHOOTS/0I5A5492 copy.jpg",
   },
 ];
 
@@ -68,7 +71,9 @@ const TestimonialsSection = () => {
       <div className="container mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">Testimonials</p>
+          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
+            Testimonials
+          </p>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground">
             WHAT CLIENTS <span className="text-primary">SAY</span>
           </h2>
@@ -78,7 +83,9 @@ const TestimonialsSection = () => {
         <div className="max-w-4xl mx-auto">
           <div
             className={`relative transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
             }`}
           >
             {/* Quote Icon */}
@@ -91,8 +98,8 @@ const TestimonialsSection = () => {
                   key={testimonial.id}
                   className={`transition-all duration-700 absolute inset-0 ${
                     index === activeIndex
-                      ? 'opacity-100 translate-y-0 z-10'
-                      : 'opacity-0 translate-y-10 z-0'
+                      ? "opacity-100 translate-y-0 z-10"
+                      : "opacity-0 translate-y-10 z-0"
                   }`}
                 >
                   <blockquote className="text-xl md:text-3xl lg:text-4xl font-light text-foreground leading-relaxed text-center mb-12">
@@ -106,8 +113,12 @@ const TestimonialsSection = () => {
                       className="w-16 h-16 rounded-full object-cover border-2 border-primary"
                     />
                     <div className="text-center">
-                      <p className="text-lg font-display text-foreground">{testimonial.name}</p>
-                      <p className="text-muted-foreground text-sm">{testimonial.role}</p>
+                      <p className="text-lg font-display text-foreground">
+                        {testimonial.name}
+                      </p>
+                      <p className="text-muted-foreground text-sm">
+                        {testimonial.role}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -136,8 +147,8 @@ const TestimonialsSection = () => {
                   onClick={() => setActiveIndex(index)}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
                     index === activeIndex
-                      ? 'bg-primary w-8'
-                      : 'bg-foreground/20 hover:bg-foreground/40'
+                      ? "bg-primary w-8"
+                      : "bg-foreground/20 hover:bg-foreground/40"
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />

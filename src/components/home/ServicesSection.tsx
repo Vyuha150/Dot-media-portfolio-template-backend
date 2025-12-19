@@ -1,35 +1,39 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Camera, Film, Megaphone, Palette, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Camera, Film, Megaphone, Palette, ArrowRight } from "lucide-react";
 
 const services = [
   {
     icon: Camera,
-    title: 'Photo Shoots',
-    description: 'Professional photography that captures the essence of your brand with stunning visuals.',
-    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80',
-    link: '/works?category=photo-shoots',
+    title: "Photo Shoots",
+    description:
+      "Professional photography that captures the essence of your brand with stunning visuals.",
+    image: "/PHOTOSHOOTS/022A0848.jpg",
+    link: "/works?category=photo-shoots",
   },
   {
     icon: Film,
-    title: 'Ad Films',
-    description: 'Cinematic commercials and brand films that tell compelling stories and drive engagement.',
-    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80',
-    link: '/works?category=ad-films',
+    title: "Ad Films",
+    description:
+      "Cinematic commercials and brand films that tell compelling stories and drive engagement.",
+    image: "/PHOTOSHOOTS/022A1481.jpg",
+    link: "/works?category=ad-films",
   },
   {
     icon: Megaphone,
-    title: 'Digital Marketing',
-    description: 'Strategic digital campaigns that amplify your reach and convert audiences into customers.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-    link: '/works?category=digital-marketing',
+    title: "Digital Marketing",
+    description:
+      "Strategic digital campaigns that amplify your reach and convert audiences into customers.",
+    image: "/CREATIVES/AQUA the park newspaper sizefront.jpg",
+    link: "/works?category=digital-marketing",
   },
   {
     icon: Palette,
-    title: 'Branding',
-    description: 'Complete brand identity solutions that make your business stand out from the competition.',
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80',
-    link: '/works?category=branding',
+    title: "Branding",
+    description:
+      "Complete brand identity solutions that make your business stand out from the competition.",
+    image: "/BRANDING/KFC_Branding.jpg",
+    link: "/works?category=branding",
   },
 ];
 
@@ -42,7 +46,9 @@ const ServicesSection = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = parseInt(entry.target.getAttribute('data-index') || '0');
+            const index = parseInt(
+              entry.target.getAttribute("data-index") || "0"
+            );
             setVisibleItems((prev) => [...new Set([...prev, index])]);
           }
         });
@@ -50,14 +56,17 @@ const ServicesSection = () => {
       { threshold: 0.2 }
     );
 
-    const items = sectionRef.current?.querySelectorAll('[data-index]');
+    const items = sectionRef.current?.querySelectorAll("[data-index]");
     items?.forEach((item) => observer.observe(item));
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="section-padding bg-background relative overflow-hidden" ref={sectionRef}>
+    <section
+      className="section-padding bg-background relative overflow-hidden"
+      ref={sectionRef}
+    >
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full blur-[120px]" />
@@ -67,7 +76,9 @@ const ServicesSection = () => {
       <div className="container mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16 md:mb-24">
-          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">What We Do</p>
+          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
+            What We Do
+          </p>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground">
             OUR <span className="text-primary">SERVICES</span>
           </h2>
@@ -82,8 +93,8 @@ const ServicesSection = () => {
               data-index={index}
               className={`group relative overflow-hidden rounded-lg aspect-[4/3] transform transition-all duration-700 ${
                 visibleItems.includes(index)
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-20'
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-20"
               }`}
               style={{ transitionDelay: `${index * 150}ms` }}
             >
@@ -119,7 +130,10 @@ const ServicesSection = () => {
                 {/* Link */}
                 <div className="flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
                   <span>View Projects</span>
-                  <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+                  <ArrowRight
+                    size={18}
+                    className="group-hover:translate-x-2 transition-transform"
+                  />
                 </div>
               </div>
             </Link>

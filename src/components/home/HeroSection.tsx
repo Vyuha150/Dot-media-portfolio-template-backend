@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Play, ChevronDown } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Play, ChevronDown } from "lucide-react";
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -14,7 +14,7 @@ const HeroSection = () => {
   const scrollToNext = () => {
     window.scrollTo({
       top: window.innerHeight,
-      behavior: 'smooth',
+      behavior: "smooth",
     });
   };
 
@@ -31,9 +31,12 @@ const HeroSection = () => {
           loop
           playsInline
           className="w-full h-full object-cover opacity-30"
-          poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1920&q=80"
+          poster="/PHOTOSHOOTS/022A1082.jpg"
         >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-702-large.mp4" type="video/mp4" />
+          <source
+            src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-702-large.mp4"
+            type="video/mp4"
+          />
         </video>
       </div>
 
@@ -43,12 +46,12 @@ const HeroSection = () => {
           {/* Tagline */}
           <div
             className={`overflow-hidden mb-6 transition-all duration-1000 ${
-              isVisible ? 'opacity-100' : 'opacity-0'
+              isVisible ? "opacity-100" : "opacity-0"
             }`}
           >
             <p
               className={`text-primary uppercase tracking-[0.3em] text-sm md:text-base font-medium transform ${
-                isVisible ? 'translate-y-0' : 'translate-y-full'
+                isVisible ? "translate-y-0" : "translate-y-full"
               } transition-transform duration-700 delay-200`}
             >
               Creative Media Production
@@ -59,7 +62,9 @@ const HeroSection = () => {
           <div className="overflow-hidden mb-8">
             <h1
               className={`text-6xl md:text-8xl lg:text-[10rem] font-display leading-none text-foreground transform ${
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-full opacity-0"
               } transition-all duration-1000 delay-300`}
             >
               WE CREATE
@@ -68,7 +73,9 @@ const HeroSection = () => {
           <div className="overflow-hidden mb-8">
             <h1
               className={`text-6xl md:text-8xl lg:text-[10rem] font-display leading-none transform ${
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-full opacity-0"
               } transition-all duration-1000 delay-500`}
             >
               <span className="text-primary">VISUAL</span> MAGIC
@@ -78,26 +85,32 @@ const HeroSection = () => {
           {/* Subtitle */}
           <p
             className={`text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-12 transform ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-10 opacity-0"
             } transition-all duration-700 delay-700`}
           >
-            From stunning photography to captivating ad films, we transform your brand's vision into unforgettable visual stories.
+            From stunning photography to captivating ad films, we transform your
+            brand's vision into unforgettable visual stories.
           </p>
 
           {/* CTA Buttons */}
           <div
             className={`flex flex-col sm:flex-row gap-4 justify-center transform ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-10 opacity-0"
             } transition-all duration-700 delay-900`}
           >
             <Button variant="hero-primary" size="xl" asChild>
-              <Link to="/works">
-                Explore Works
-              </Link>
+              <Link to="/works">Explore Works</Link>
             </Button>
             <Button variant="hero" size="xl" className="group" asChild>
               <Link to="/about">
-                <Play className="mr-2 group-hover:scale-110 transition-transform" size={20} />
+                <Play
+                  className="mr-2 group-hover:scale-110 transition-transform"
+                  size={20}
+                />
                 Watch Showreel
               </Link>
             </Button>

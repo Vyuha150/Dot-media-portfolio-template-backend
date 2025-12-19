@@ -1,34 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
-import { Linkedin, Twitter, Instagram } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { Linkedin, Twitter, Instagram } from "lucide-react";
 
 const leaders = [
   {
     id: 1,
-    name: 'Alex Thompson',
-    role: 'Founder & CEO',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80',
-    socials: { linkedin: '#', twitter: '#', instagram: '#' },
+    name: "Alex Thompson",
+    role: "Founder & CEO",
+    image: "/PHOTOSHOOTS/DOT00375.JPG",
+    socials: { linkedin: "#", twitter: "#", instagram: "#" },
   },
   {
     id: 2,
-    name: 'Jessica Williams',
-    role: 'Creative Director',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80',
-    socials: { linkedin: '#', twitter: '#', instagram: '#' },
+    name: "Jessica Williams",
+    role: "Creative Director",
+    image: "/PHOTOSHOOTS/DOT00571.JPG",
+    socials: { linkedin: "#", twitter: "#", instagram: "#" },
   },
   {
     id: 3,
-    name: 'David Park',
-    role: 'Head of Production',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80',
-    socials: { linkedin: '#', twitter: '#', instagram: '#' },
+    name: "David Park",
+    role: "Head of Production",
+    image: "/PHOTOSHOOTS/DOT00800.JPG",
+    socials: { linkedin: "#", twitter: "#", instagram: "#" },
   },
   {
     id: 4,
-    name: 'Maria Santos',
-    role: 'Marketing Lead',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80',
-    socials: { linkedin: '#', twitter: '#', instagram: '#' },
+    name: "Maria Santos",
+    role: "Marketing Lead",
+    image: "/PHOTOSHOOTS/022A1481.jpg",
+    socials: { linkedin: "#", twitter: "#", instagram: "#" },
   },
 ];
 
@@ -41,7 +41,9 @@ const LeadershipSection = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = parseInt(entry.target.getAttribute('data-index') || '0');
+            const index = parseInt(
+              entry.target.getAttribute("data-index") || "0"
+            );
             setVisibleItems((prev) => [...new Set([...prev, index])]);
           }
         });
@@ -49,18 +51,23 @@ const LeadershipSection = () => {
       { threshold: 0.2 }
     );
 
-    const items = sectionRef.current?.querySelectorAll('[data-index]');
+    const items = sectionRef.current?.querySelectorAll("[data-index]");
     items?.forEach((item) => observer.observe(item));
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="section-padding bg-card relative overflow-hidden" ref={sectionRef}>
+    <section
+      className="section-padding bg-card relative overflow-hidden"
+      ref={sectionRef}
+    >
       <div className="container mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">Our Team</p>
+          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
+            Our Team
+          </p>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground">
             MEET THE <span className="text-primary">LEADERSHIP</span>
           </h2>
@@ -74,8 +81,8 @@ const LeadershipSection = () => {
               data-index={index}
               className={`group relative transform transition-all duration-700 ${
                 visibleItems.includes(index)
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-20'
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-20"
               }`}
               style={{ transitionDelay: `${index * 150}ms` }}
             >
@@ -118,8 +125,12 @@ const LeadershipSection = () => {
 
               {/* Info */}
               <div className="text-center">
-                <h3 className="text-xl font-display text-foreground mb-1">{leader.name}</h3>
-                <p className="text-muted-foreground text-sm uppercase tracking-wider">{leader.role}</p>
+                <h3 className="text-xl font-display text-foreground mb-1">
+                  {leader.name}
+                </h3>
+                <p className="text-muted-foreground text-sm uppercase tracking-wider">
+                  {leader.role}
+                </p>
               </div>
             </div>
           ))}
