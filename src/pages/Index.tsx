@@ -1,13 +1,36 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Helmet } from 'react-helmet-async';
+import HeroSection from '@/components/home/HeroSection';
+import ServicesSection from '@/components/home/ServicesSection';
+import WorksShowcase from '@/components/home/WorksShowcase';
+import TestimonialsSection from '@/components/home/TestimonialsSection';
+import LeadershipSection from '@/components/home/LeadershipSection';
+import ClientsSection from '@/components/home/ClientsSection';
+import EventsSection from '@/components/home/EventsSection';
+import CTASection from '@/components/home/CTASection';
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <>
+      <Helmet>
+        <title>DotMedia | Creative Media Production Agency</title>
+        <meta
+          name="description"
+          content="DotMedia is a leading creative media production agency specializing in photography, ad films, digital marketing, and branding. Transform your vision into visual magic."
+        />
+        <meta name="keywords" content="media production, photography, ad films, digital marketing, branding, creative agency" />
+      </Helmet>
+
+      <main>
+        <HeroSection />
+        <ServicesSection />
+        <WorksShowcase />
+        <TestimonialsSection />
+        <LeadershipSection />
+        <ClientsSection />
+        <EventsSection />
+        <CTASection />
+      </main>
+    </>
   );
 };
 
