@@ -43,7 +43,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-6">
-            <Link to="/" className="inline-block">
+            <Link to="/" className="flex gap-2">
+              <img
+                src="/logo.png"
+                alt="DotMedia Logo"
+                className="h-10 w-10 object-contain brightness-0 invert"
+              />
               <span className="text-4xl font-display tracking-wider text-foreground">
                 DOT<span className="text-primary">MEDIA</span>
               </span>

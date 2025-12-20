@@ -127,8 +127,8 @@ const ServicesSection = () => {
                   {service.description}
                 </p>
 
-                {/* Link */}
-                <div className="flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                {/* Link - Hidden on mobile */}
+                <div className="hidden md:flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
                   <span>View Projects</span>
                   <ArrowRight
                     size={18}

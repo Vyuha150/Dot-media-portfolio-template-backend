@@ -1,11 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Play, ChevronDown } from "lucide-react";
+import { Play, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+
+const backgroundImages = [
+  "/PHOTOSHOOTS/022A1082.jpg",
+  "/BRANDING/Logo-FreshGrind.jpg",
+  "/PHOTOSHOOTS/022A1481.jpg",
+];
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     setIsVisible(true);
@@ -18,26 +27,67 @@ const HeroSection = () => {
     });
   };
 
+  const handleNext = () => {
+    if (isTransitioning) return;
+    setDirection("next");
+    setPrevIndex(currentIndex);
+    setIsTransitioning(true);
+    setCurrentIndex((prev) => (prev + 1) % backgroundImages.length);
+    setTimeout(() => {
+      setIsTransitioning(false);
+    }, 800);
+  };
+
+  const handlePrev = () => {
+    if (isTransitioning) return;
+    setDirection("prev");
+    setPrevIndex(currentIndex);
+    setIsTransitioning(true);
+    setCurrentIndex(
+      (prev) => (prev - 1 + backgroundImages.length) % backgroundImages.length
+    );
+    setTimeout(() => {
+      setIsTransitioning(false);
+    }, 800);
+  };
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Video/Gradient */}
+      {/* Background Images with Animations */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/50 to-background z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_hsl(var(--primary)/0.15)_0%,_transparent_70%)]" />
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover opacity-30"
-          poster="/PHOTOSHOOTS/022A1082.jpg"
-        >
-          <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-702-large.mp4"
-            type="video/mp4"
-          />
-        </video>
+        {backgroundImages.map((img, index) => {
+          const isCurrent = index === currentIndex;
+          const isPrev = index === prevIndex;
+          const isIncoming = isCurrent && isTransitioning;
+          const isOutgoing = isPrev && isTransitioning;
+
+          return (
+            <div
+              key={img}
+              className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                isCurrent && !isTransitioning
+                  ? "opacity-100 z-20"
+                  : isIncoming
+                  ? direction === "next"
+                    ? "opacity-100 z-30 animate-slideInFromRight"
+                    : "opacity-100 z-30 animate-slideInFromLeft"
+                  : isOutgoing
+                  ? direction === "next"
+                    ? "opacity-0 z-10 animate-slideOutToTop"
+                    : "opacity-0 z-10 animate-slideOutToBottom"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-background via-background/50 to-background z-10" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_hsl(var(--primary)/0.15)_0%,_transparent_70%)] z-10" />
+              <img
+                src={img}
+                alt={`Background ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Content */}
@@ -126,6 +176,48 @@ const HeroSection = () => {
       >
         <ChevronDown size={32} />
       </button>
+
+      {/* Navigation Buttons */}
+      <button
+        onClick={handlePrev}
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 bg-background/20 backdrop-blur-sm hover:bg-background/40 text-foreground p-3 md:p-4 rounded-full transition-all hover:scale-110"
+        aria-label="Previous image"
+      >
+        <ChevronLeft size={28} />
+      </button>
+
+      <button
+        onClick={handleNext}
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 bg-background/20 backdrop-blur-sm hover:bg-background/40 text-foreground p-3 md:p-4 rounded-full transition-all hover:scale-110"
+        aria-label="Next image"
+      >
+        <ChevronRight size={28} />
+      </button>
+
+      {/* Dots Indicator */}
+      <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        {backgroundImages.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => {
+              if (isTransitioning || index === currentIndex) return;
+              setDirection(index > currentIndex ? "next" : "prev");
+              setPrevIndex(currentIndex);
+              setIsTransitioning(true);
+              setCurrentIndex(index);
+              setTimeout(() => {
+                setIsTransitioning(false);
+              }, 800);
+            }}
+            className={`h-2 rounded-full transition-all ${
+              index === currentIndex
+                ? "w-8 bg-primary"
+                : "w-2 bg-foreground/30 hover:bg-foreground/50"
+            }`}
+            aria-label={`Go to image ${index + 1}`}
+          />
+        ))}
+      </div>
 
       {/* Side Text */}
       <div className="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 z-20">
