@@ -76,7 +76,7 @@ const EventsSection = () => {
             <div
               key={event.id}
               data-index={index}
-              className={`group relative overflow-hidden rounded-lg bg-secondary/30 transform transition-all duration-700 hover-lift ${
+              className={`group relative overflow-hidden rounded-lg bg-secondary/30 transform transition-all duration-700 ${
                 visibleItems.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-20"
@@ -88,39 +88,60 @@ const EventsSection = () => {
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary to-transparent" />
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+                {/* Dark Overlay on Hover */}
+                <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Date Badge - enhanced on hover */}
+                <div className="absolute top-4 right-4 bg-primary px-3 py-2 rounded-lg transform transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-1">
+                  <div className="flex items-center gap-2 text-white">
+                    <Calendar size={14} />
+                    <span className="text-xs font-semibold">{event.date}</span>
+                  </div>
+                </div>
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <div className="flex flex-wrap gap-4 mb-4 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-2">
-                    <Calendar size={14} className="text-primary" />
-                    {event.date}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <MapPin size={14} className="text-primary" />
-                    {event.location}
-                  </span>
+              <div className="p-6 relative">
+                {/* Location */}
+                <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground transform transition-all duration-500 group-hover:-translate-y-1">
+                  <MapPin size={14} className="text-primary" />
+                  <span>{event.location}</span>
                 </div>
 
-                <h3 className="text-xl font-display text-foreground mb-3">
+                {/* Title */}
+                <h3 className="text-xl font-display text-foreground mb-3 transform transition-all duration-500 group-hover:-translate-y-1 group-hover:text-primary">
                   {event.title}
                 </h3>
-                <p className="text-muted-foreground text-sm mb-6">
+
+                {/* Description */}
+                <p className="text-muted-foreground text-sm mb-6 transform transition-all duration-500 group-hover:-translate-y-1 group-hover:text-foreground">
                   {event.description}
                 </p>
 
-                <Button variant="outline" size="sm" className="group/btn">
-                  Learn More
-                  <ArrowRight
-                    size={14}
-                    className="ml-2 group-hover/btn:translate-x-1 transition-transform"
-                  />
-                </Button>
+                {/* Button */}
+                <div className="transform transition-all duration-500 group-hover:-translate-y-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="group/btn border-primary/30 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300"
+                  >
+                    Learn More
+                    <ArrowRight
+                      size={14}
+                      className="ml-2 group-hover/btn:translate-x-1 transition-transform"
+                    />
+                  </Button>
+                </div>
               </div>
+
+              {/* Decorative border on hover - Full Card */}
+              <div className="absolute inset-0 border-2 border-primary/0 group-hover:border-primary/50 rounded-lg transition-all duration-500 pointer-events-none" />
             </div>
           ))}
         </div>

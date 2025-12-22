@@ -20,6 +20,23 @@ const HeroSection = () => {
     setIsVisible(true);
   }, []);
 
+  // Automatic carousel - changes image every 5 seconds
+  useEffect(() => {
+    const autoPlayInterval = setInterval(() => {
+      if (!isTransitioning) {
+        setDirection("next");
+        setPrevIndex(currentIndex);
+        setIsTransitioning(true);
+        setCurrentIndex((prev) => (prev + 1) % backgroundImages.length);
+        setTimeout(() => {
+          setIsTransitioning(false);
+        }, 800);
+      }
+    }, 1000); // Change every 5 seconds
+
+    return () => clearInterval(autoPlayInterval);
+  }, [currentIndex, isTransitioning]);
+
   const scrollToNext = () => {
     window.scrollTo({
       top: window.innerHeight,

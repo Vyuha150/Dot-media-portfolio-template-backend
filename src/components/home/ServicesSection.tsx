@@ -91,7 +91,7 @@ const ServicesSection = () => {
               key={service.title}
               to={service.link}
               data-index={index}
-              className={`group relative overflow-hidden rounded-lg aspect-[4/3] transform transition-all duration-700 ${
+              className={`group relative overflow-hidden rounded-lg aspect-[4/3] md:aspect-[4/3] transform transition-all duration-700 ${
                 visibleItems.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-20"
@@ -102,40 +102,51 @@ const ServicesSection = () => {
               <img
                 src={service.image}
                 alt={service.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
               />
 
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500" />
+              {/* Base Gradient Overlay - stronger on mobile for readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 md:from-black/70 md:via-black/30 md:to-transparent" />
 
-              {/* Content */}
-              <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                {/* Icon */}
-                <div className="mb-4 transform transition-transform duration-500 group-hover:-translate-y-2">
-                  <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
-                    <service.icon className="text-primary" size={24} />
+              {/* Overlay - appears on hover */}
+              <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              {/* Content Container - centered on mobile, bottom on desktop */}
+              <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-center md:justify-end">
+                {/* Icon - always visible, moves up on hover */}
+                <div className="mb-3 md:mb-4 transform transition-all duration-500 group-hover:-translate-y-3">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center backdrop-blur-sm transition-all duration-500 group-hover:bg-primary group-hover:border-primary group-hover:scale-110">
+                    <service.icon
+                      className="text-primary transition-colors duration-500 group-hover:text-white"
+                      size={20}
+                    />
                   </div>
                 </div>
 
-                {/* Title */}
-                <h3 className="text-2xl md:text-3xl font-display text-foreground mb-3 transform transition-transform duration-500 group-hover:-translate-y-2">
+                {/* Title - always visible, moves up and changes on hover */}
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-display text-white mb-2 md:mb-3 transform transition-all duration-500 translate-y-0 group-hover:-translate-y-3 drop-shadow-lg">
                   {service.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-muted-foreground mb-4 transform transition-all duration-500 opacity-80 group-hover:opacity-100 group-hover:-translate-y-2">
+                {/* Description - visible on mobile, slides up on desktop hover */}
+                <p className="text-white/90 text-sm md:text-base mb-3 md:mb-4 line-clamp-2 md:line-clamp-none transform transition-all duration-500 md:translate-y-8 md:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-hover:-translate-y-3">
                   {service.description}
                 </p>
 
-                {/* Link - Hidden on mobile */}
-                <div className="hidden md:flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                  <span>View Projects</span>
+                {/* View Projects Link - hidden on mobile, slides up on desktop hover */}
+                <div className="hidden md:flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-hover:-translate-y-3">
+                  <span className="text-white bg-primary px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 group-hover:bg-white group-hover:text-primary">
+                    View Projects
+                  </span>
                   <ArrowRight
                     size={18}
-                    className="group-hover:translate-x-2 transition-transform"
+                    className="text-white transition-all duration-300 group-hover:translate-x-2 group-hover:text-primary"
                   />
                 </div>
               </div>
+
+              {/* Decorative border on hover */}
+              <div className="absolute inset-0 border-2 border-primary/0 group-hover:border-primary/50 rounded-lg transition-all duration-500" />
             </Link>
           ))}
         </div>
