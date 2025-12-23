@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const CTASection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -27,27 +27,29 @@ const CTASection = () => {
   return (
     <section
       ref={sectionRef}
-      className="section-padding bg-background relative overflow-hidden"
+      className="section-padding bg-black relative overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_hsl(var(--primary)/0.2)_0%,_transparent_60%)]" />
+        <div className="absolute inset-0 bg-black" />
       </div>
 
       <div className="container mx-auto relative z-10">
         <div
           className={`max-w-4xl mx-auto text-center transform transition-all duration-1000 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-6">
+          <p className="text-white uppercase tracking-[0.3em] text-sm mb-6">
             Ready to Start?
           </p>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-8">
-            LET'S CREATE <span className="text-primary">SOMETHING</span> AMAZING TOGETHER
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-white mb-8">
+            LET'S CREATE <span className="text-white">SOMETHING</span> AMAZING
+            TOGETHER
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl mb-12 max-w-2xl mx-auto">
-            Have a project in mind? We'd love to hear about it. Get in touch with us and let's bring your vision to life.
+          <p className="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+            Have a project in mind? We'd love to hear about it. Get in touch
+            with us and let's bring your vision to life.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

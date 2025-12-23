@@ -1,25 +1,8 @@
-import { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/components/ui/use-toast";
-import { Mail, Phone, MapPin, Send, Camera, Briefcase } from "lucide-react";
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState<"business" | "photoshoot">(
-    "business"
-  );
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-  };
-
   return (
     <>
       <Helmet>
@@ -43,10 +26,9 @@ const Contact = () => {
           </div>
         </section>
 
-        {/* Contact Info & Forms */}
+        {/* Contact Info */}
         <section className="container mx-auto px-4 md:px-8 lg:px-16 pb-20">
-          <div className="grid lg:grid-cols-2 gap-16">
-            {/* Contact Info */}
+          <div className="max-w-3xl mx-auto">
             <div>
               <h2 className="text-3xl font-display text-foreground mb-8">
                 LET'S TALK
@@ -103,193 +85,30 @@ const Contact = () => {
                     </p>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <MessageCircle className="text-primary" size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-display text-foreground mb-1">
+                      WhatsApp
+                    </h3>
+                    <p className="text-muted-foreground mb-3">
+                      +91 70757 72733
+                    </p>
+                    <Button variant="primary" size="sm" asChild>
+                      <a
+                        href="https://wa.me/917075772733"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Chat on WhatsApp
+                      </a>
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            {/* Forms */}
-            <div className="bg-card p-8 md:p-10 rounded-lg">
-              {/* Tabs */}
-              <div className="flex gap-4 mb-8">
-                <button
-                  onClick={() => setActiveTab("business")}
-                  className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-lg font-medium transition-all duration-300 ${
-                    activeTab === "business"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-foreground hover:bg-secondary/80"
-                  }`}
-                >
-                  <Briefcase size={18} />
-                  Business Inquiry
-                </button>
-                <button
-                  onClick={() => setActiveTab("photoshoot")}
-                  className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-lg font-medium transition-all duration-300 ${
-                    activeTab === "photoshoot"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-foreground hover:bg-secondary/80"
-                  }`}
-                >
-                  <Camera size={18} />
-                  Photoshoot Inquiry
-                </button>
-              </div>
-
-              {/* Business Form */}
-              {activeTab === "business" && (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Company Name
-                      </label>
-                      <Input
-                        placeholder="Your company"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Your Name
-                      </label>
-                      <Input
-                        placeholder="Your name"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Email
-                      </label>
-                      <Input
-                        type="email"
-                        placeholder="your@email.com"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Phone
-                      </label>
-                      <Input
-                        type="tel"
-                        placeholder="+1 234 567 890"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Service Interested In
-                    </label>
-                    <select className="w-full bg-secondary border border-border rounded-md px-4 py-3 text-foreground">
-                      <option>Select a service</option>
-                      <option>Ad Films</option>
-                      <option>Digital Marketing</option>
-                      <option>Branding</option>
-                      <option>Social Media</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Project Details
-                    </label>
-                    <Textarea
-                      placeholder="Tell us about your project..."
-                      rows={4}
-                      className="bg-secondary border-border"
-                    />
-                  </div>
-                  <Button variant="primary" size="lg" className="w-full">
-                    Send Inquiry <Send size={18} className="ml-2" />
-                  </Button>
-                </form>
-              )}
-
-              {/* Photoshoot Form */}
-              {activeTab === "photoshoot" && (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Your Name
-                      </label>
-                      <Input
-                        placeholder="Your name"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Email
-                      </label>
-                      <Input
-                        type="email"
-                        placeholder="your@email.com"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Phone
-                      </label>
-                      <Input
-                        type="tel"
-                        placeholder="+1 234 567 890"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Preferred Date
-                      </label>
-                      <Input
-                        type="date"
-                        className="bg-secondary border-border"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Type of Photoshoot
-                    </label>
-                    <select className="w-full bg-secondary border border-border rounded-md px-4 py-3 text-foreground">
-                      <option>Select type</option>
-                      <option>Portrait</option>
-                      <option>Product</option>
-                      <option>Event</option>
-                      <option>Wedding</option>
-                      <option>Fashion</option>
-                      <option>Corporate</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Location
-                    </label>
-                    <Input
-                      placeholder="Where should we shoot?"
-                      className="bg-secondary border-border"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Additional Details
-                    </label>
-                    <Textarea
-                      placeholder="Tell us more about what you're looking for..."
-                      rows={4}
-                      className="bg-secondary border-border"
-                    />
-                  </div>
-                  <Button variant="primary" size="lg" className="w-full">
-                    Book Consultation <Send size={18} className="ml-2" />
-                  </Button>
-                </form>
-              )}
             </div>
           </div>
         </section>

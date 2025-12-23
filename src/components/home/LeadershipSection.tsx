@@ -65,11 +65,9 @@ const LeadershipSection = () => {
       <div className="container mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
-            Our Team
-          </p>
+          <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4"></p>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground">
-            MEET THE <span className="text-primary">LEADERSHIP</span>
+            Our <span className="text-primary">Team</span>
           </h2>
         </div>
 

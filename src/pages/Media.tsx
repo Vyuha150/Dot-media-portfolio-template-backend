@@ -21,7 +21,7 @@ const socialLinks = [
   {
     name: "Instagram",
     icon: Instagram,
-    url: "https://instagram.com",
+    url: "https://www.instagram.com/dotmedia.india?igsh=MW42Y3Z5bHc5dm03Zw==",
     handle: "@dotmedia",
     followers: "50K",
   },
@@ -141,16 +141,14 @@ const Media = () => {
               </h2>
             </div>
             <div className="max-w-4xl mx-auto aspect-video rounded-lg overflow-hidden bg-card">
-              <iframe
-                width="100%"
-                height="100%"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&rel=0"
-                title="DotMedia Showreel"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-              />
+              <video
+                controls
+                className="w-full h-full object-cover"
+                poster="/CREATIVES/AQUA the park newspaper sizefront.jpg"
+              >
+                <source src="/video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </section>

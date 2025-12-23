@@ -134,7 +134,7 @@ const HeroSection = () => {
                   : "translate-y-full opacity-0"
               } transition-all duration-1000 delay-300`}
             >
-              WE CREATE
+              YOUR
             </h1>
           </div>
           <div className="overflow-hidden mb-8">
@@ -145,7 +145,7 @@ const HeroSection = () => {
                   : "translate-y-full opacity-0"
               } transition-all duration-1000 delay-500`}
             >
-              <span className="text-primary">VISUAL</span> MAGIC
+              <span className="text-primary">BRAND</span> PARTNER
             </h1>
           </div>
 
@@ -173,7 +173,7 @@ const HeroSection = () => {
               <Link to="/works">Explore Works</Link>
             </Button>
             <Button variant="hero" size="xl" className="group" asChild>
-              <Link to="/about">
+              <Link to="/media">
                 <Play
                   className="mr-2 group-hover:scale-110 transition-transform"
                   size={20}

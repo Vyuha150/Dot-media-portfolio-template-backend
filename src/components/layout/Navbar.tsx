@@ -67,7 +67,13 @@ const Navbar = () => {
               </Link>
             ))}
             <Button variant="primary" size="sm" asChild>
-              <Link to="/contact">Get Quote</Link>
+              <a
+                href="https://wa.me/917075772733"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Quote
+              </a>
             </Button>
           </div>
 
@@ -104,7 +110,13 @@ const Navbar = () => {
             </Link>
           ))}
           <Button variant="primary" size="lg" className="mt-4" asChild>
-            <Link to="/contact">Get Quote</Link>
+            <a
+              href="https://wa.me/917075772733"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Quote
+            </a>
           </Button>
         </div>
       </div>
