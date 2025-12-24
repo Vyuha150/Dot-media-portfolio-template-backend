@@ -63,11 +63,6 @@ const TestimonialsSection = () => {
       ref={sectionRef}
       className="section-padding bg-background relative overflow-hidden"
     >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px]" />
-      </div>
-
       <div className="container mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
