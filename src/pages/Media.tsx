@@ -1,20 +1,28 @@
-import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Instagram, Facebook, Youtube, X } from "lucide-react";
+import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const galleryImages = [
-  { id: 1, src: "/PHOTOSHOOTS/022A0848.jpg", alt: "Professional Photography" },
-  { id: 2, src: "/PHOTOSHOOTS/022A0919.jpg", alt: "Event Coverage" },
-  { id: 3, src: "/PHOTOSHOOTS/022A1082.jpg", alt: "Lifestyle Shoot" },
-  { id: 4, src: "/PHOTOSHOOTS/0I5A5423 copy.jpg", alt: "Food Photography" },
-  { id: 5, src: "/PHOTOSHOOTS/0I5A5436 copy.jpg", alt: "Product Photography" },
-  { id: 6, src: "/PHOTOSHOOTS/0I5A5492 copy.jpg", alt: "Creative Shoot" },
-  { id: 7, src: "/PHOTOSHOOTS/img7.jpg", alt: "Studio Photography" },
-  { id: 8, src: "/PHOTOSHOOTS/img11.jpg", alt: "Professional Event" },
-  { id: 9, src: "/PHOTOSHOOTS/0I5A8619.jpg", alt: "Commercial Photography" },
-  { id: 10, src: "/PHOTOSHOOTS/0I5A8620.jpg", alt: "Brand Photography" },
-  { id: 11, src: "/PHOTOSHOOTS/img1.jpg", alt: "Editorial Shoot" },
-  { id: 12, src: "/PHOTOSHOOTS/img5.jpg", alt: "Creative Direction" },
+  {
+    id: 1,
+    src: "/MEDIA/image1.jpg",
+    alt: "Professional Photography",
+    instagramUrl:
+      "https://www.instagram.com/reel/DMpsLqMy7l8/?igsh=ZTByYjkzam9lc2xi",
+  },
+  {
+    id: 2,
+    src: "/MEDIA/image2.jpg",
+    alt: "Event Coverage",
+    instagramUrl:
+      "https://www.instagram.com/reel/DMpq82ASqxz/?igsh=MThycmRkejd2MXg5Mw==",
+  },
+  {
+    id: 3,
+    src: "/MEDIA/image3.jpg",
+    alt: "Lifestyle Shoot",
+    instagramUrl:
+      "https://www.instagram.com/p/DMIIitaSQAK/?igsh=YWo1Mmt5c2ltZDE=",
+  },
 ];
 
 const socialLinks = [
@@ -42,8 +50,6 @@ const socialLinks = [
 ];
 
 const Media = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
   return (
     <>
       <Helmet>
@@ -69,25 +75,22 @@ const Media = () => {
 
         {/* Gallery */}
         <section className="container mx-auto px-4 md:px-8 lg:px-16 mb-20">
-          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
-              <div
+              <a
                 key={image.id}
-                className="break-inside-avoid group relative overflow-hidden rounded-lg cursor-pointer animate-fade-up"
+                href={image.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden rounded-lg animate-fade-up"
                 style={{ animationDelay: `${index * 50}ms` }}
-                onClick={() => setSelectedImage(image.src)}
               >
                 <img
                   src={image.src}
                   alt={image.alt}
-                  className="w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                  <span className="text-foreground font-display text-lg">
-                    View
-                  </span>
-                </div>
-              </div>
+              </a>
             ))}
           </div>
         </section>
@@ -152,26 +155,6 @@ const Media = () => {
             </div>
           </div>
         </section>
-
-        {/* Lightbox */}
-        {selectedImage && (
-          <div
-            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            <button
-              className="absolute top-6 right-6 text-foreground hover:text-primary"
-              onClick={() => setSelectedImage(null)}
-            >
-              <X size={32} />
-            </button>
-            <img
-              src={selectedImage}
-              alt="Gallery"
-              className="max-w-full max-h-[90vh] rounded-lg"
-            />
-          </div>
-        )}
       </main>
     </>
   );
