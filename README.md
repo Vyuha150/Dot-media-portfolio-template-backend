@@ -2,7 +2,7 @@
 
 ## Project info
 
-A modern brand studio application built with React and TypeScript.
+A modern brand studio application built with React and TypeScript, and etc.
 
 ## How to get started
 
