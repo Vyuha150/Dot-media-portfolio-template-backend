@@ -131,30 +131,6 @@ const Media = () => {
             </div>
           </div>
         </section>
-
-        {/* YouTube Embed */}
-        <section className="section-padding bg-background">
-          <div className="container mx-auto">
-            <div className="text-center mb-16">
-              <p className="text-primary uppercase tracking-[0.3em] text-sm mb-4">
-                Watch
-              </p>
-              <h2 className="text-4xl md:text-6xl font-display text-foreground">
-                OUR <span className="text-primary">SHOWREEL</span>
-              </h2>
-            </div>
-            <div className="max-w-4xl mx-auto aspect-video rounded-lg overflow-hidden bg-card">
-              <video
-                controls
-                className="w-full h-full object-cover"
-                poster="/CREATIVES/AQUA the park newspaper sizefront.jpg"
-              >
-                <source src="/video.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );
