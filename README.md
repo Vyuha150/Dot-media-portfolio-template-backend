@@ -3,7 +3,7 @@
 ## Project info
 
 A modern brand studio application built with React and TypeScript, and etc,....
-
+yes...
 ## How to get started
 
 The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
