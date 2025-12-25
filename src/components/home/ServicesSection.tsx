@@ -1,39 +1,64 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Camera, Film, Megaphone, Palette, ArrowRight } from "lucide-react";
+import {
+  Camera,
+  Film,
+  Megaphone,
+  Palette,
+  ShoppingBasket,
+  FileText,
+  Target,
+  ArrowRight,
+} from "lucide-react";
 
 const services = [
+  {
+    icon: Target,
+    title: "Digital Marketing",
+    description:
+      "Strategic digital campaigns that amplify your reach and convert audiences into customers through data-driven marketing solutions.",
+    link: "/services/digital-marketing",
+    featured: true,
+  },
+  {
+    icon: FileText,
+    title: "Content Strategy",
+    description:
+      "Compelling content creation and strategy that resonates with your audience and builds lasting brand connections.",
+    link: "/services/content-strategy",
+    featured: false,
+  },
+  {
+    icon: ShoppingBasket,
+    title: "Ecommerce",
+    description:
+      "End-to-end ecommerce solutions that drive sales and create seamless shopping experiences for your customers.",
+    link: "/services/ecommerce",
+    featured: false,
+  },
   {
     icon: Camera,
     title: "Photo Shoots",
     description:
-      "Professional photography that captures the essence of your brand with stunning visuals.",
-    image: "/PHOTOSHOOTS/022A0848.jpg",
-    link: "/works?category=photo-shoots",
+      "Professional photography that captures the essence of your brand with stunning visuals and creative direction.",
+    link: "/services/photo-shoots",
+    featured: false,
   },
   {
     icon: Film,
     title: "Ad Films",
     description:
-      "Cinematic commercials and brand films that tell compelling stories and drive engagement.",
-    image: "/PHOTOSHOOTS/022A1481.jpg",
-    link: "/works?category=ad-films",
-  },
-  {
-    icon: Megaphone,
-    title: "Digital Marketing",
-    description:
-      "Strategic digital campaigns that amplify your reach and convert audiences into customers.",
-    image: "/CREATIVES/AQUA the park newspaper sizefront.jpg",
-    link: "/works?category=digital-marketing",
+      "Cinematic commercials and brand films that tell compelling stories and drive engagement across all platforms.",
+    link: "/services/ad-films",
+    featured: false,
   },
   {
     icon: Palette,
     title: "Branding",
     description:
-      "Complete brand identity solutions that make your business stand out from the competition.",
-    image: "/BRANDING/KFC_Branding.jpg",
-    link: "/works?category=branding",
+      "Complete brand identity solutions that make your business stand out from the competition with memorable designs.",
+    link: "/services/branding",
+    featured: false,
   },
 ];
 
@@ -85,68 +110,96 @@ const ServicesSection = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {services.map((service, index) => (
             <Link
               key={service.title}
               to={service.link}
               data-index={index}
-              className={`group relative overflow-hidden rounded-lg aspect-[4/3] md:aspect-[4/3] transform transition-all duration-700 ${
+              className={`group relative overflow-hidden rounded-2xl p-8 transform transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_hsl(0_100%_50%_/_0.3)] ${
+                service.featured
+                  ? "bg-primary text-white"
+                  : "bg-card border border-border hover:bg-primary hover:border-primary"
+              } ${
                 visibleItems.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-20"
               }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              style={{ transitionDelay: `${index * 50}ms` }}
             >
-              {/* Background Image */}
-              <img
-                src={service.image}
-                alt={service.title}
-                className="absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-              />
+              {/* Large decorative number in background */}
+              <div
+                className={`absolute bottom-4 right-4 text-[120px] font-display leading-none opacity-5 transition-colors duration-300 ${
+                  service.featured
+                    ? "text-white"
+                    : "text-primary group-hover:text-white"
+                }`}
+              >
+                {(index + 1).toString().padStart(2, "0")}
+              </div>
 
-              {/* Base Gradient Overlay - stronger on mobile for readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 md:from-black/70 md:via-black/30 md:to-transparent" />
-
-              {/* Overlay - appears on hover */}
-              <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              {/* Content Container - centered on mobile, bottom on desktop */}
-              <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-center md:justify-end">
-                {/* Icon - always visible, moves up on hover */}
-                <div className="mb-3 md:mb-4 transform transition-all duration-500 group-hover:-translate-y-3">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center backdrop-blur-sm transition-all duration-500 group-hover:bg-primary group-hover:border-primary group-hover:scale-110">
+              {/* Content */}
+              <div className="relative z-10">
+                {/* Icon */}
+                <div className="mb-6">
+                  <div
+                    className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 ${
+                      service.featured
+                        ? "bg-white/20 border-2 border-white/30"
+                        : "bg-primary/10 border-2 border-primary/20 group-hover:bg-white/20 group-hover:border-white/30"
+                    }`}
+                  >
                     <service.icon
-                      className="text-primary transition-colors duration-500 group-hover:text-white"
-                      size={20}
+                      className={`transition-colors duration-300 ${
+                        service.featured
+                          ? "text-white"
+                          : "text-primary group-hover:text-white"
+                      }`}
+                      size={28}
+                      strokeWidth={1.5}
                     />
                   </div>
                 </div>
 
-                {/* Title - always visible, moves up and changes on hover */}
-                <h3 className="text-xl md:text-2xl lg:text-3xl font-display text-white mb-2 md:mb-3 transform transition-all duration-500 translate-y-0 group-hover:-translate-y-3 drop-shadow-lg">
+                {/* Title */}
+                <h3
+                  className={`text-2xl md:text-3xl font-display mb-4 transition-colors duration-300 ${
+                    service.featured
+                      ? "text-white"
+                      : "text-foreground group-hover:text-white"
+                  }`}
+                >
                   {service.title}
                 </h3>
 
-                {/* Description - visible on mobile, slides up on desktop hover */}
-                <p className="text-white/90 text-sm md:text-base mb-3 md:mb-4 line-clamp-2 md:line-clamp-none transform transition-all duration-500 md:translate-y-8 md:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-hover:-translate-y-3">
+                {/* Description */}
+                <p
+                  className={`text-sm leading-relaxed mb-6 transition-colors duration-300 ${
+                    service.featured
+                      ? "text-white/90"
+                      : "text-muted-foreground group-hover:text-white/90"
+                  }`}
+                >
                   {service.description}
                 </p>
 
-                {/* View Projects Link - hidden on mobile, slides up on desktop hover */}
-                <div className="hidden md:flex items-center gap-2 text-primary font-medium transform transition-all duration-500 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-hover:-translate-y-3">
-                  <span className="text-white bg-primary px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 group-hover:bg-white group-hover:text-primary">
-                    View Projects
+                {/* Arrow indicator */}
+                <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <span
+                    className={`text-sm font-medium uppercase tracking-wider transition-colors duration-300 ${
+                      service.featured ? "text-white" : "group-hover:text-white"
+                    }`}
+                  >
+                    Learn More
                   </span>
                   <ArrowRight
-                    size={18}
-                    className="text-white transition-all duration-300 group-hover:translate-x-2 group-hover:text-primary"
+                    size={16}
+                    className={`transition-all duration-200 group-hover:translate-x-2 ${
+                      service.featured ? "text-white" : "group-hover:text-white"
+                    }`}
                   />
                 </div>
               </div>
-
-              {/* Decorative border on hover */}
-              <div className="absolute inset-0 border-2 border-primary/0 group-hover:border-primary/50 rounded-lg transition-all duration-500" />
             </Link>
           ))}
         </div>

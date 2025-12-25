@@ -77,56 +77,56 @@ const LeadershipSection = () => {
             <div
               key={leader.id}
               data-index={index}
-              className={`group relative transform transition-all duration-700 ${
+              className={`group relative transform transition-all duration-150 hover:scale-105 ${
                 visibleItems.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-20"
               }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              style={{ transitionDelay: `${index * 50}ms` }}
             >
               {/* Image Container */}
               <div className="relative overflow-hidden rounded-lg mb-6 aspect-[3/4]">
                 <img
                   src={leader.image}
                   alt={leader.name}
-                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover"
                 />
 
                 {/* Overlay - darkens on hover */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-150" />
 
                 {/* Name and Role - appears on hover */}
-                <div className="absolute inset-0 p-6 flex flex-col justify-center items-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <h3 className="text-2xl font-display text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 drop-shadow-lg">
+                <div className="absolute inset-0 p-6 flex flex-col justify-center items-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                  <h3 className="text-2xl font-display text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-150 drop-shadow-lg">
                     {leader.name}
                   </h3>
-                  <p className="text-primary text-sm uppercase tracking-wider font-semibold mb-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-primary text-sm uppercase tracking-wider font-semibold mb-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-150">
                     {leader.role}
                   </p>
 
                   {/* Divider */}
-                  <div className="w-16 h-0.5 bg-primary mb-6 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+                  <div className="w-16 h-0.5 bg-primary mb-6 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-150" />
                 </div>
 
                 {/* Social Links */}
-                <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-3 transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-3 transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-150">
                   <a
                     href={leader.socials.linkedin}
-                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-300"
+                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-150"
                     aria-label="LinkedIn"
                   >
                     <Linkedin size={18} />
                   </a>
                   <a
                     href={leader.socials.twitter}
-                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-300"
+                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-150"
                     aria-label="Twitter"
                   >
                     <Twitter size={18} />
                   </a>
                   <a
                     href={leader.socials.instagram}
-                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-300"
+                    className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-150"
                     aria-label="Instagram"
                   >
                     <Instagram size={18} />
@@ -134,15 +134,15 @@ const LeadershipSection = () => {
                 </div>
 
                 {/* Decorative border on hover */}
-                <div className="absolute inset-0 border-2 border-primary/0 group-hover:border-primary/60 rounded-lg transition-all duration-500" />
+                <div className="absolute inset-0 border-2 border-primary/0 group-hover:border-primary/60 rounded-lg transition-all duration-150" />
               </div>
 
               {/* Info - visible by default */}
-              <div className="text-center transform transition-all duration-500 group-hover:-translate-y-2">
-                <h3 className="text-xl font-display text-foreground mb-1 transition-colors duration-300 group-hover:text-primary">
+              <div className="text-center transform transition-all duration-150 group-hover:-translate-y-2">
+                <h3 className="text-xl font-display text-foreground mb-1 transition-colors duration-150 group-hover:text-primary">
                   {leader.name}
                 </h3>
-                <p className="text-muted-foreground text-sm uppercase tracking-wider transition-colors duration-300 group-hover:text-foreground">
+                <p className="text-muted-foreground text-sm uppercase tracking-wider transition-colors duration-150 group-hover:text-foreground">
                   {leader.role}
                 </p>
               </div>

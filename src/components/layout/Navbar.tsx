@@ -55,11 +55,11 @@ const Navbar = () => {
             <img
               src="/logo.png"
               alt="DotMedia Logo"
-              className="h-8 w-8 md:h-10 md:w-10 object-contain brightness-0 invert"
+              className="h-10 w-18 md:h-10 md:w-18 object-contain brightness-0 invert"
             />
-            <span className="text-3xl md:text-4xl font-display tracking-wider text-foreground">
+            {/* <span className="text-3xl md:text-4xl font-display tracking-wider text-foreground">
               DOT<span className="text-primary">MEDIA</span>
-            </span>
+            </span> */}
           </Link>
 
           {/* Desktop Navigation */}
@@ -77,15 +77,6 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <Button variant="primary" size="sm" asChild>
-              <a
-                href="https://wa.me/917075772733"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Connect
-              </a>
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -138,23 +129,7 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
-              <Button
-                variant="primary"
-                size="lg"
-                className="w-fit my-2"
-                asChild
-              >
-                <a
-                  href="https://wa.me/917075772733"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Connect
-                </a>
-              </Button>
             </div>
-
-            {/* CTA Button */}
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const categories = [
   "All",
@@ -199,156 +200,161 @@ const allWorks = [
   },
   {
     id: 32,
-    title: "The Park Bangalore - Kumaon Expedition",
+    title: "Ad Film Campaign 1",
     category: "Ad Films",
-    image: "/CREATIVES/THE PARK B'LORE - KUMAON EXPEDITION Standee 2x3ft.png",
+    image: "/ADFLIMS/image1.png",
+    instagramLink: "https://www.instagram.com/dotmedia.india/reel/DMHni1LyDLO/",
   },
   {
     id: 33,
-    title: "Mangolicious Poster Campaign",
+    title: "Ad Film Campaign 2",
     category: "Ad Films",
-    image: "/CREATIVES/MANGOLICIOUS main poster.jpg",
+    image: "/ADFLIMS/image2.png",
+    instagramLink: "https://www.instagram.com/dotmedia.india/reel/DDFFmdGIZtV/",
   },
   {
     id: 34,
-    title: "Luxury Hotel Campaign",
+    title: "Ad Film Campaign 3",
     category: "Ad Films",
-    image: "/CREATIVES/Luxury redefined - Hotel.jpg",
+    image: "/ADFLIMS/image3.png",
+    instagramLink: "https://www.instagram.com/dotmedia.india/reel/DAY0Zj7q1Ax/",
   },
   {
     id: 35,
+    title: "Ad Film Campaign 4",
+    category: "Ad Films",
+    image: "/ADFLIMS/image4.png",
+    instagramLink: "https://www.instagram.com/dotmedia.india/reel/DAWVp7YKatx/",
+  },
+  {
+    id: 36,
+    title: "Ad Film Campaign 5",
+    category: "Ad Films",
+    image: "/ADFLIMS/image5.png",
+    instagramLink: "https://www.instagram.com/dotmedia.india/reel/DAVwlm7qhWb/",
+  },
+  {
+    id: 37,
     title: "Aqua The Park Campaign",
     category: "Digital Marketing",
     image: "/CREATIVES/AQUA the park newspaper sizefront.jpg",
   },
   {
-    id: 36,
+    id: 38,
     title: "Brunch Campaign",
     category: "Digital Marketing",
     image: "/CREATIVES/Brunch 26.05 V2.jpg",
   },
   {
-    id: 37,
+    id: 39,
     title: "Fathers Day Brunch",
     category: "Digital Marketing",
     image: "/CREATIVES/Fathers Day Brunch 1.2.png",
   },
   {
-    id: 38,
-    title: "Sea Green Design",
-    category: "Digital Marketing",
-    image: "/CREATIVES/SEA GREEN DESIGN A4 OPTION 2-01.jpg",
-  },
-  {
-    id: 39,
+    id: 40,
     title: "Taproom Poster",
     category: "Digital Marketing",
     image: "/CREATIVES/Taproom Poster V2.jpg",
   },
   {
-    id: 40,
+    id: 41,
     title: "KFC Brand Identity",
     category: "Branding",
     image: "/BRANDING/KFC_Branding.jpg",
   },
   {
-    id: 41,
+    id: 42,
     title: "Peter England Brand Identity",
     category: "Branding",
-    image: "/BRANDING/PeterEngland.jpg",
+    image: "/BRANDING/Peter England.jpg",
   },
   {
-    id: 42,
+    id: 43,
     title: "Van Heusen Brand Campaign",
     category: "Branding",
     image: "/BRANDING/VanHeusen.jpg",
   },
   {
-    id: 43,
+    id: 44,
     title: "Fresh Grind Branding",
     category: "Branding",
     image: "/BRANDING/Logo-FreshGrind.jpg",
   },
   {
-    id: 44,
+    id: 45,
     title: "Ayur Bay Novotel Branding",
     category: "Branding",
     image: "/BRANDING/ayur bay novotel.jpeg",
   },
   {
-    id: 45,
+    id: 46,
     title: "Chettinad Brand Identity",
     category: "Branding",
     image: "/BRANDING/chettinad.jpg",
   },
   {
-    id: 46,
+    id: 47,
     title: "Cochin Branding",
     category: "Branding",
     image: "/BRANDING/cochin.jpg",
   },
   {
-    id: 47,
+    id: 48,
     title: "Idly Podi Mockup Front",
     category: "Branding",
     image: "/BRANDING/IDLY PODI MOCKUP FRONT.jpg",
   },
   {
-    id: 48,
+    id: 49,
     title: "Brand Identity Project",
     category: "Branding",
     image: "/BRANDING/IMG_1352.JPG",
   },
   {
-    id: 49,
+    id: 50,
     title: "Creative Branding",
     category: "Branding",
     image: "/BRANDING/IMG_1765.JPG",
   },
   {
-    id: 50,
+    id: 51,
     title: "Kandi Podi Back Mockup",
     category: "Branding",
     image: "/BRANDING/KANDI PODI BACK MOCKUP.jpg",
   },
   {
-    id: 51,
-    title: "Kandi Podi Front Mockup",
-    category: "Branding",
-    image: "/BRANDING/KANDI PODI FRONT MOCKUP.jpg",
-  },
-  {
-    id: 52,
+    id: 53,
     title: "Klik Brand Identity",
     category: "Branding",
     image: "/BRANDING/Klik.jpg",
   },
   {
-    id: 53,
+    id: 54,
     title: "Peanut Podi Packaging",
     category: "Branding",
     image: "/BRANDING/PEANUT PODI (1).jpg",
   },
   {
-    id: 54,
+    id: 55,
     title: "Brand Design Project",
     category: "Branding",
     image: "/BRANDING/WhatsApp Image 2020-11-19 at 6.34.24 PM.jpeg",
   },
   {
-    id: 55,
+    id: 56,
     title: "Creative Brand Identity",
     category: "Branding",
     image: "/BRANDING/WhatsApp Image 2020-11-19 at 7.04.40 PM (1).jpeg",
   },
   {
-    id: 56,
+    id: 57,
     title: "Brand Development",
     category: "Branding",
     image: "/BRANDING/WhatsApp Image 2020-11-19 at 7.04.41 PM.jpeg",
   },
   {
-    id: 57,
+    id: 58,
     title: "Brand Strategy",
     category: "Branding",
     image: "/BRANDING/WhatsApp Image 2020-11-19 at 7.15.23 PM.jpeg",
@@ -356,14 +362,74 @@ const allWorks = [
 ];
 
 const Works = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchParams] = useSearchParams();
+  const categoryParam = searchParams.get("category");
+
+  // Convert URL slug to category name
+  const getCategoryFromSlug = (slug: string | null) => {
+    if (!slug) return "All";
+    const categoryMap: { [key: string]: string } = {
+      "photo-shoots": "Photo Shoots",
+      "ad-films": "Ad Films",
+      "digital-marketing": "Digital Marketing",
+      branding: "Branding",
+    };
+    return categoryMap[slug] || "All";
+  };
+
+  const [activeCategory, setActiveCategory] = useState(() =>
+    getCategoryFromSlug(categoryParam)
+  );
   const [visibleItems, setVisibleItems] = useState<number[]>([]);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null);
+
+  // Update active category when URL changes
+  useEffect(() => {
+    const category = getCategoryFromSlug(categoryParam);
+    setActiveCategory(category);
+  }, [categoryParam]);
 
   const filteredWorks =
     activeCategory === "All"
       ? allWorks
       : allWorks.filter((work) => work.category === activeCategory);
+
+  const openLightbox = (index: number) => {
+    setCurrentImageIndex(index);
+    setLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+  };
+
+  const goToPrevious = () => {
+    setCurrentImageIndex((prev) =>
+      prev === 0 ? filteredWorks.length - 1 : prev - 1
+    );
+  };
+
+  const goToNext = () => {
+    setCurrentImageIndex((prev) =>
+      prev === filteredWorks.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") goToPrevious();
+      if (e.key === "ArrowRight") goToNext();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxOpen, filteredWorks.length]);
 
   useEffect(() => {
     setVisibleItems([]);
@@ -421,41 +487,127 @@ const Works = () => {
           ref={gridRef}
         >
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredWorks.map((work, index) => (
-              <div
-                key={work.id}
-                className={`break-inside-avoid group relative overflow-hidden rounded-lg transform transition-all duration-700 cursor-pointer ${
-                  visibleItems.includes(index)
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-10"
-                }`}
-                style={{ transitionDelay: `${index * 50}ms` }}
-              >
-                <img
-                  src={work.image}
-                  alt={work.title}
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
-                <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                  <p className="text-primary text-sm uppercase tracking-wider mb-2">
-                    {work.category}
-                  </p>
-                  <h3 className="text-xl font-display text-foreground">
-                    {work.title}
-                  </h3>
-                  <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-primary/0 border border-foreground/20 flex items-center justify-center transform transition-all duration-500 group-hover:bg-primary group-hover:border-primary">
-                    <ArrowUpRight
-                      size={18}
-                      className="text-foreground/60 group-hover:text-primary-foreground transition-colors"
-                    />
+            {filteredWorks.map((work, index) => {
+              const isAdFilm =
+                work.category === "Ad Films" && work.instagramLink;
+              const CardWrapper = isAdFilm ? "a" : "div";
+              const linkProps = isAdFilm
+                ? {
+                    href: work.instagramLink,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  }
+                : {};
+
+              return (
+                <CardWrapper
+                  key={work.id}
+                  {...linkProps}
+                  onClick={(e) => {
+                    if (!isAdFilm) {
+                      e.preventDefault();
+                      openLightbox(index);
+                    }
+                  }}
+                  className={`break-inside-avoid group relative overflow-hidden rounded-lg transform transition-all duration-150 cursor-pointer hover:scale-105 block ${
+                    visibleItems.includes(index)
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-10"
+                  }`}
+                  style={{ transitionDelay: "0ms" }}
+                >
+                  <img
+                    src={work.image}
+                    alt={work.title}
+                    className="w-full h-auto object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-150" />
+                  <div className="absolute inset-0 p-6 flex flex-col justify-end">
+                    <p className="text-primary text-sm uppercase tracking-wider mb-2">
+                      {work.category}
+                    </p>
+                    <h3 className="text-xl font-display text-foreground">
+                      {work.title}
+                    </h3>
+                    <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-primary/0 border border-foreground/20 flex items-center justify-center transform transition-all duration-150 group-hover:bg-primary group-hover:border-primary">
+                      <ArrowUpRight
+                        size={18}
+                        className="text-foreground/60 group-hover:text-primary-foreground transition-colors duration-150"
+                      />
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </CardWrapper>
+              );
+            })}
           </div>
         </section>
       </main>
+
+      {/* Lightbox Modal */}
+      {lightboxOpen && filteredWorks[currentImageIndex] && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+          onClick={closeLightbox}
+        >
+          {/* Close Button */}
+          <button
+            onClick={closeLightbox}
+            className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-all duration-150 z-10"
+            aria-label="Close"
+          >
+            <X size={24} className="text-white" />
+          </button>
+
+          {/* Previous Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goToPrevious();
+            }}
+            className="absolute left-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-all duration-150"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={28} className="text-white" />
+          </button>
+
+          {/* Image */}
+          <div
+            className="max-w-[90vw] max-h-[90vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={filteredWorks[currentImageIndex].image}
+              alt={filteredWorks[currentImageIndex].title}
+              className="max-w-full max-h-[90vh] object-contain"
+            />
+          </div>
+
+          {/* Next Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goToNext();
+            }}
+            className="absolute right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-all duration-150"
+            aria-label="Next"
+          >
+            <ChevronRight size={28} className="text-white" />
+          </button>
+
+          {/* Image Info */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center">
+            <p className="text-white text-sm mb-1">
+              {currentImageIndex + 1} / {filteredWorks.length}
+            </p>
+            <h3 className="text-white text-xl font-display">
+              {filteredWorks[currentImageIndex].title}
+            </h3>
+            <p className="text-primary text-sm uppercase tracking-wider mt-1">
+              {filteredWorks[currentImageIndex].category}
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 };
